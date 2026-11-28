@@ -19,6 +19,11 @@ app.use((_req, res) => {
   res.status(404).json({ ok: false, error: "Not found" });
 });
 
-app.listen(config.port, () => {
-  console.log(`API listening on http://localhost:${config.port}`);
-});
+// On Vercel the exported app runs as a serverless function; locally we start a server.
+if (!process.env["VERCEL"]) {
+  app.listen(config.port, () => {
+    console.log(`API listening on http://localhost:${config.port}`);
+  });
+}
+
+export default app;
