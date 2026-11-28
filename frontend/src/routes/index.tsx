@@ -82,9 +82,9 @@ function Home() {
             Complete solutions to <span className="accent-serif text-accent">build, run & grow</span> your business.
           </h2>
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+          <div className="mt-12 flex flex-wrap justify-center gap-5 [&>*]:min-w-0">
             {services.map((s, idx) => (
-              <Reveal key={s.slug} delay={(idx % 3) * 100} className={`h-full ${services.length % 3 === 1 && (idx === 0 || idx === services.length - 1) ? "lg:col-span-2" : ""}`}>
+              <Reveal key={s.slug} delay={(idx % 3) * 100} className="w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
                 <ServiceCard service={s} />
               </Reveal>
             ))}

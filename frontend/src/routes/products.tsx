@@ -26,9 +26,9 @@ function Products() {
           Everything you need to <span className="accent-serif text-accent">go digital.</span>
         </h1>
       </section>
-      <section className="mx-auto grid max-w-7xl gap-5 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+      <section className="mx-auto flex max-w-7xl flex-wrap justify-center gap-5 px-5 pb-10 [&>*]:min-w-0">
         {items.map((it, i) => (
-          <Reveal key={it.slug} delay={(i % 3) * 100} className={`h-full ${items.length % 3 === 1 && (i === 0 || i === items.length - 1) ? "lg:col-span-2" : ""}`}>
+          <Reveal key={it.slug} delay={(i % 3) * 100} className="w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
             <ServiceCard service={it} features />
           </Reveal>
         ))}
