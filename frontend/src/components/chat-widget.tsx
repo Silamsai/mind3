@@ -111,8 +111,9 @@ export function ChatWidget() {
         aria-hidden={!open}
         className={cn(
           "fixed z-[70] flex flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-2xl transition-all duration-300 ease-out",
-          "bottom-[5.5rem] right-3 left-3 h-[min(26rem,calc(100dvh-14rem))]",
-          "sm:bottom-24 sm:left-auto sm:right-6 sm:h-[min(28rem,calc(100dvh-12rem))] sm:w-[22rem]",
+          // Phones: sits above the chat button and the bottom tab bar, below the header.
+          "bottom-[calc(8.5rem+env(safe-area-inset-bottom))] left-3 right-3 h-[min(26rem,calc(100dvh-12.75rem-env(safe-area-inset-bottom)))]",
+          "sm:left-auto sm:w-[22rem] md:bottom-24 md:right-6 md:h-[min(28rem,calc(100dvh-12rem))]",
           open ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-3 opacity-0",
         )}
       >
@@ -209,7 +210,7 @@ export function ChatWidget() {
             maxLength={1000}
             placeholder="Type your message…"
             aria-label="Your message"
-            className="max-h-24 min-h-10 flex-1 resize-none rounded-2xl bg-muted px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+            className="max-h-24 min-h-10 flex-1 resize-none rounded-2xl bg-muted px-3.5 py-2.5 text-base outline-none md:text-sm focus:ring-2 focus:ring-primary/30"
           />
           <button
             type="submit"
@@ -223,7 +224,7 @@ export function ChatWidget() {
       </div>
 
       {/* Buttons: WhatsApp (hidden while the chat is open) above the chat button */}
-      <div className="fixed bottom-4 right-3 z-[70] flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-6">
+      <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-[70] flex flex-col items-end gap-2.5 md:bottom-6 md:right-6">
         <WhatsAppButton
           className={cn("h-12 w-12 transition-all duration-300", open ? "pointer-events-none translate-y-3 scale-75 opacity-0" : "opacity-100")}
         />

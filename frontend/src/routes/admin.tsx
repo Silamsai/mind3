@@ -334,14 +334,14 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search name, email, message…"
                 aria-label="Search leads"
-                className="w-full rounded-full border border-border bg-card py-2.5 pl-10 pr-4 text-sm outline-none focus:border-primary"
+                className="w-full rounded-full border border-border bg-card py-2.5 pl-10 pr-4 text-base outline-none md:text-sm focus:border-primary"
               />
             </label>
             <select
               value={service}
               onChange={(e) => setService(e.target.value)}
               aria-label="Filter by service"
-              className="rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold outline-none focus:border-primary"
+              className="rounded-full border border-border bg-card px-4 py-2.5 text-base font-semibold outline-none focus:border-primary md:text-sm"
             >
               <option value="all">All services</option>
               {services.map((s) => (
@@ -480,7 +480,7 @@ function LeadCard({
               rows={2}
               maxLength={5000}
               placeholder="e.g. Called on Monday, sending a quote…"
-              className="mt-1 w-full resize-y rounded-2xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary"
+              className="mt-1 w-full resize-y rounded-2xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:border-primary md:text-sm"
             />
           </div>
         )}

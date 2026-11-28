@@ -8,7 +8,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 
-import { Header, Footer } from "../components/site-chrome";
+import { Header, Footer, MobileTabBar } from "../components/site-chrome";
 import { ChatWidget } from "../components/chat-widget";
 
 function NotFoundComponent() {
@@ -101,10 +101,14 @@ function RootComponent() {
     <>
       <HeadContent />
       <Header />
-      <main>
-        <Outlet />
-      </main>
-      <Footer />
+      {/* On phones, leave room at the bottom for the app-style tab bar */}
+      <div className="pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+        <main>
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+      <MobileTabBar />
       <ChatWidget />
     </>
   );

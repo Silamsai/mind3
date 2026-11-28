@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, House, LayoutGrid, Mail, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion";
 import { services } from "@/data/services";
@@ -23,7 +23,7 @@ export function Header() {
   const extra = (to: string) => (onServicePage && to === "/products" ? pillActive : "");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur">
       {/* Phone: logo left, button right. Tablet/desktop: 3 columns, so the menu sits exactly in the middle. */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-5 sm:py-3 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <Link to="/" className="flex min-w-0 shrink items-center justify-self-start" aria-label="Mind3.ai Solutions — Home">
@@ -47,16 +47,51 @@ export function Header() {
           Let's talk <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         </Link>
       </div>
-      <div className="flex justify-center px-3 pb-3 md:hidden">
-        <nav className={cn(pill, "flex max-w-full")}>
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className={cn(pillLink, "px-2.5 text-[13px] min-[360px]:px-3 sm:px-4 sm:text-sm", extra(n.to))} activeProps={{ className: pillActive }}>
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
     </header>
+  );
+}
+
+// App-style tab bar for phones (the top menu is hidden below the md breakpoint).
+const tabs = [
+  { to: "/", label: "Home", icon: House },
+  { to: "/about", label: "About", icon: Users },
+  { to: "/products", label: "Services", icon: LayoutGrid },
+  { to: "/contact", label: "Contact", icon: Mail },
+] as const;
+
+export function MobileTabBar() {
+  const path = useLocation({ select: (l) => l.pathname });
+  const isActive = (to: string) => (to === "/" ? path === "/" : path === to || (to === "/products" && path.startsWith("/services/")));
+
+  return (
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg md:hidden"
+    >
+      <div className="mx-auto grid max-w-md grid-cols-4">
+        {tabs.map(({ to, label, icon: Icon }) => {
+          const active = isActive(to);
+          return (
+            <Link
+              key={to}
+              to={to}
+              aria-current={active ? "page" : undefined}
+              className="flex flex-col items-center gap-0.5 pb-2 pt-2 text-[11px] font-semibold"
+            >
+              <span
+                className={cn(
+                  "grid h-8 w-14 place-items-center rounded-full transition-colors duration-300",
+                  active ? "bg-ink text-ink-foreground" : "text-muted-foreground",
+                )}
+              >
+                <Icon className="h-[18px] w-[18px]" strokeWidth={active ? 2.4 : 2} />
+              </span>
+              <span className={active ? "text-foreground" : "text-muted-foreground"}>{label}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
   );
 }
 

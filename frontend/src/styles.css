@@ -130,6 +130,11 @@
   }
 
   html {
+    /* App-like touch: no grey tap flash, no double-tap zoom delay, no text inflation on rotate */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
 }
