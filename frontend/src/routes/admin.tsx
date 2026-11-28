@@ -10,6 +10,7 @@ import {
   Eye,
   EyeOff,
   Inbox,
+  KeyRound,
   Lock,
   LogOut,
   Mail,
@@ -25,6 +26,7 @@ import {
   AuthError,
   LEAD_STATUSES,
   STATUS_LABEL,
+  changePassword,
   clearSession,
   deleteLead,
   fetchLeads,
@@ -151,6 +153,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [service, setService] = useState("all");
+  const [showPassword, setShowPassword] = useState(false);
 
   const logout = useCallback(() => {
     clearSession();
@@ -269,6 +272,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             <IconButton label="Export CSV" onClick={exportCsv} disabled={!visible.length}>
               <Download className="h-4 w-4" />
             </IconButton>
+            <IconButton label="Change password" onClick={() => setShowPassword(true)}>
+              <KeyRound className="h-4 w-4" />
+            </IconButton>
             <button
               type="button"
               onClick={logout}
@@ -279,6 +285,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           </div>
         </div>
       </header>
+
+      {showPassword && <ChangePasswordDialog onClose={() => setShowPassword(false)} onExpired={logout} />}
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-5 md:py-12">
         <div className="animate-page-in">
@@ -513,6 +521,84 @@ function LeadCard({
         </div>
       </div>
     </article>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Change password                                                     */
+/* ------------------------------------------------------------------ */
+
+function ChangePasswordDialog({ onClose, onExpired }: { onClose: () => void; onExpired: () => void }) {
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setError("");
+    if (next.length < 8) return setError("The new password must be at least 8 characters.");
+    if (next !== confirm) return setError("The new passwords don't match.");
+    setBusy(true);
+    try {
+      const r = await changePassword(current, next);
+      if (r.ok) setDone(true);
+      else setError(r.error);
+    } catch (err) {
+      if (err instanceof AuthError) onExpired();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const input = "mt-1 w-full rounded-2xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:border-primary md:text-sm";
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 px-4 backdrop-blur-sm" role="dialog" aria-label="Change password">
+      <form onSubmit={onSubmit} className="animate-pop-in w-full max-w-sm rounded-3xl border border-border bg-card p-6 shadow-2xl">
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-ink-foreground">
+            <KeyRound className="h-5 w-5" />
+          </span>
+          <h2 className="text-xl font-extrabold">Change password</h2>
+        </div>
+        {done ? (
+          <>
+            <p className="mt-5 flex items-center gap-2 text-sm font-semibold">
+              <Check className="h-4 w-4 text-primary" /> Password changed. Other devices have been logged out.
+            </p>
+            <button type="button" onClick={onClose} className="mt-6 w-full rounded-full bg-ink px-6 py-3 font-semibold text-ink-foreground">
+              Done
+            </button>
+          </>
+        ) : (
+          <>
+            <label className="mt-5 block text-sm font-semibold">
+              Current password
+              <input type="password" value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" required className={input} />
+            </label>
+            <label className="mt-3 block text-sm font-semibold">
+              New password <span className="font-normal text-muted-foreground">(at least 8 characters)</span>
+              <input type="password" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" required className={input} />
+            </label>
+            <label className="mt-3 block text-sm font-semibold">
+              Confirm new password
+              <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required className={input} />
+            </label>
+            {error && <p role="alert" className="mt-3 text-sm font-semibold text-destructive">{error}</p>}
+            <div className="mt-6 flex gap-2">
+              <button type="button" onClick={onClose} className="flex-1 rounded-full border border-border px-5 py-3 font-semibold">
+                Cancel
+              </button>
+              <button disabled={busy} className="flex-1 rounded-full bg-ink px-5 py-3 font-semibold text-ink-foreground transition hover:bg-primary disabled:opacity-50">
+                {busy ? "Saving…" : "Save"}
+              </button>
+            </div>
+          </>
+        )}
+      </form>
+    </div>
   );
 }
 

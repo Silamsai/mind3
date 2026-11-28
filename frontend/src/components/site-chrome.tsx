@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, House, LayoutGrid, Mail, MapPin, Phone, Users } from "lucide-react";
+import { ArrowUpRight, House, LayoutGrid, Mail, Phone, Users } from "lucide-react";
 import { WHATSAPP_URL, WhatsAppIcon } from "@/components/whatsapp";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion";
@@ -117,125 +117,60 @@ export function CtaBand() {
 
 export function Footer() {
   const contacts = [
-    { icon: Mail, label: "hello@mind3.ai", href: "mailto:hello@mind3.ai" },
-    { icon: Phone, label: "+91 73868 65856", href: "tel:+917386865856" },
-    { icon: MapPin, label: "Hyderabad, India", href: undefined },
+    { label: "Email hello@mind3.ai", href: "mailto:hello@mind3.ai", icon: <Mail className="h-4 w-4" /> },
+    { label: "Call +91 73868 65856", href: "tel:+917386865856", icon: <Phone className="h-4 w-4" /> },
+    { label: "WhatsApp us", href: WHATSAPP_URL, icon: <WhatsAppIcon className="h-4 w-4" />, external: true },
   ];
 
   return (
     <footer className="footer-bg relative isolate overflow-hidden text-ink-foreground">
-      {/* soft brand glows + dotted texture */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="animate-drift absolute -left-32 -top-24 h-96 w-96 rounded-full bg-primary/25 blur-3xl" />
-        <div className="animate-drift absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-secondary/15 blur-3xl" style={{ animationDelay: "-9s" }} />
-        <div className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px]" />
-      </div>
+      {/* animated gradient line along the top edge */}
+      <div aria-hidden className="footer-line absolute inset-x-0 top-0 h-px" />
+      {/* soft drifting glow */}
+      <div aria-hidden className="animate-drift pointer-events-none absolute -left-24 -top-24 -z-10 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
+      <div aria-hidden className="animate-drift pointer-events-none absolute -right-20 bottom-0 -z-10 h-64 w-64 rounded-full bg-secondary/10 blur-3xl" style={{ animationDelay: "-9s" }} />
 
-      <div className="mx-auto max-w-7xl px-5">
-        {/* Call to action */}
-        <div className="flex flex-col gap-6 border-b border-white/10 py-12 md:flex-row md:items-center md:justify-between md:py-14">
-          <div>
-            <p className="eyebrow text-secondary">Let's work together</p>
-            <p className="mt-3 max-w-xl text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
-              Have a project in mind? <span className="accent-serif text-gradient pr-1">Let's talk.</span>
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white transition hover:scale-105"
-            >
-              <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
-            </a>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold backdrop-blur transition hover:border-white/50 hover:bg-white/10"
-            >
-              Contact form <ArrowUpRight className="h-4 w-4" />
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-7 px-5 pb-4 pt-10 text-center md:flex-row md:justify-between md:text-left">
+        <div className="flex flex-col items-center gap-3 md:flex-row md:gap-4">
+          <span className="rounded-xl bg-white px-3 py-2">
+            <img src="/mind3-logo.png" alt="Mind3.ai Solutions" width={1447} height={330} className="h-7 w-auto" />
+          </span>
+          <p className="accent-serif text-lg text-white/70">Smart solutions for a digital world.</p>
+        </div>
+
+        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to} className="footer-link text-white/70 transition hover:text-white">
+              {n.label === "Products" ? "Services" : n.label}
             </Link>
-          </div>
-        </div>
+          ))}
+        </nav>
 
-        {/* Columns */}
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.7fr_1fr]">
-          <div>
-            <div className="inline-flex rounded-2xl bg-white px-4 py-3">
-              <img src="/mind3-logo.png" alt="Mind3.ai Solutions" width={1447} height={330} className="h-9 w-auto" />
-            </div>
-            <p className="accent-serif mt-5 text-2xl text-white/75">Smart solutions for a digital world.</p>
-            <p className="mt-3 max-w-xs text-sm text-white/55">
-              Websites, apps, SaaS, AI and data solutions, built and looked after by one team in Hyderabad.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Services</p>
-            <ul className="mt-5 space-y-2.5 text-sm">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link to="/services/$slug" params={{ slug: s.slug }} className="text-white/70 transition hover:text-secondary">
-                    {s.t}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Explore</p>
-            <ul className="mt-5 space-y-2.5 text-sm">
-              {nav.map((n) => (
-                <li key={n.to}>
-                  <Link to={n.to} className="text-white/70 transition hover:text-secondary">
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Contact</p>
-            <ul className="mt-5 space-y-3 text-sm">
-              {contacts.map(({ icon: Icon, label, href }) => {
-                const inner = (
-                  <>
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5">
-                      <Icon className="h-4 w-4 text-secondary" />
-                    </span>
-                    {label}
-                  </>
-                );
-                return (
-                  <li key={label}>
-                    {href ? (
-                      <a href={href} className="flex items-center gap-3 text-white/75 transition hover:text-white">
-                        {inner}
-                      </a>
-                    ) : (
-                      <span className="flex items-center gap-3 text-white/75">{inner}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+        <div className="flex gap-2.5">
+          {contacts.map((c) => (
+            <a
+              key={c.href}
+              href={c.href}
+              aria-label={c.label}
+              title={c.label}
+              {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:text-ink"
+            >
+              {c.icon}
+            </a>
+          ))}
         </div>
       </div>
 
-      {/* Big transparent "Mind3" word */}
-      <div aria-hidden className="footer-word select-none text-center font-extrabold leading-[0.78] tracking-tighter">
+      {/* transparent "Mind3" word with a moving shine */}
+      <div aria-hidden className="footer-word select-none text-center font-extrabold leading-[0.8] tracking-tighter">
         Mind3
       </div>
 
-      {/* Bottom bar */}
-      <div className="relative border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-white/45 sm:flex-row">
-          <p>© {new Date().getFullYear()} Mind3.ai Solutions. All rights reserved.</p>
-          <p>Made with care in Hyderabad, India</p>
-        </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-7xl px-5 py-4 text-center text-xs text-white/45">
+          © {new Date().getFullYear()} Mind3.ai Solutions · Hyderabad, India
+        </p>
       </div>
     </footer>
   );

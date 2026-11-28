@@ -53,7 +53,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_verify_password: { Args: { p_password: string }; Returns: string | null }
+      admin_password_version: { Args: Record<PropertyKey, never>; Returns: string | null }
+      admin_set_password: { Args: { p_new: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never

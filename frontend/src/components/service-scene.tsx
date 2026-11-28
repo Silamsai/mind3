@@ -314,6 +314,45 @@ function SearchScene() {
   );
 }
 
+/* UI/UX: a design-tool canvas with a selected screen, a button being placed and colour swatches */
+function DesignScene() {
+  return (
+    <div className={cn(card, "absolute -bottom-6 left-1/2 top-6 flex w-[82%] -translate-x-1/2 overflow-hidden")}>
+      <div className="flex w-8 flex-col items-center gap-2 border-r border-ink/5 py-3">
+        {["bg-primary", "bg-ink/15", "bg-ink/15", "bg-ink/15"].map((c, i) => (
+          <span key={i} className={cn("h-3 w-3 rounded", c)} />
+        ))}
+      </div>
+      <div className="relative flex-1 [background-image:radial-gradient(oklch(0.16_0.045_265/0.08)_1px,transparent_1px)] [background-size:10px_10px]">
+        {/* selected frame */}
+        <div className="absolute left-[14%] top-7 h-[72%] w-[42%] rounded-md bg-white p-1.5 shadow-sm outline outline-2 outline-primary">
+          <span className="block h-6 rounded bg-tile-violet/70" />
+          <span className="mt-1.5 block h-1.5 w-3/4 rounded-full bg-ink/15" />
+          <span className="mt-1 block h-1.5 w-1/2 rounded-full bg-ink/10" />
+          <span className="design-drop mt-2 block h-4 w-2/3 rounded-full bg-ink" />
+          {["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"].map((pos) => (
+            <span key={pos} className={cn("absolute h-2 w-2 rounded-sm border border-primary bg-white", pos)} />
+          ))}
+          <span className="absolute -top-4 left-0 rounded bg-primary px-1 text-[8px] font-bold text-white">Home · Mobile</span>
+        </div>
+        {/* swatches */}
+        <div className="absolute right-3 top-3 space-y-1.5 rounded-lg bg-white p-1.5 shadow">
+          {["bg-primary", "bg-secondary", "bg-tile-orange", "bg-ink"].map((c, i) => (
+            <span key={c} className={cn("block h-3.5 w-3.5 rounded-full", c, i === 0 && "design-swatch ring-2 ring-primary/40 ring-offset-1")} />
+          ))}
+        </div>
+        {/* designer cursor */}
+        <div className="scene-cursor absolute left-[48%] top-[42%] flex items-start">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 drop-shadow">
+            <path d="M5 3l14 8-6 1.5L10 19z" fill="oklch(0.62 0.2 340)" stroke="white" strokeWidth="1.5" strokeLinejoin="round" />
+          </svg>
+          <span className="-ml-0.5 mt-3 rounded bg-[oklch(0.62_0.2_340)] px-1 text-[8px] font-bold text-white">Designer</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const scenes: Record<string, () => React.ReactElement> = {
   "web-design-development": BrowserScene,
   "app-design-development": PhonesScene,
@@ -324,4 +363,5 @@ const scenes: Record<string, () => React.ReactElement> = {
   "server-maintenance": ServerScene,
   "ai-voice-agent": CallScene,
   "seo-optimization": SearchScene,
+  "ui-ux-design": DesignScene,
 };

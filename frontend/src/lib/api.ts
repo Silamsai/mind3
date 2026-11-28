@@ -22,7 +22,7 @@ export async function submitContact(data: ContactInput): Promise<ContactResult> 
 }
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
-export type ChatResult = { ok: true; reply: string } | { ok: false; error: string };
+export type ChatResult = { ok: true; reply: string; submitted?: boolean } | { ok: false; error: string };
 
 /** Ask chatbot "3". The backend adds the company knowledge and calls the AI model. */
 export async function sendChat(messages: ChatMessage[]): Promise<ChatResult> {

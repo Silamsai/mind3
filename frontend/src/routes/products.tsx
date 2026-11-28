@@ -28,7 +28,7 @@ function Products() {
       </section>
       <section className="mx-auto grid max-w-7xl gap-5 px-5 pb-10 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
         {items.map((it, i) => (
-          <Reveal key={it.slug} delay={(i % 3) * 100} className="h-full">
+          <Reveal key={it.slug} delay={(i % 3) * 100} className={`h-full ${items.length % 3 === 1 && (i === 0 || i === items.length - 1) ? "lg:col-span-2" : ""}`}>
             <ServiceCard service={it} features />
           </Reveal>
         ))}

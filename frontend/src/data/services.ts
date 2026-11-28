@@ -42,6 +42,10 @@ import {
   MapPin,
   Search,
   SearchCheck,
+  PenTool,
+  Users,
+  Route,
+  Palette,
   type LucideIcon,
 } from "lucide-react";
 
@@ -327,6 +331,34 @@ export const services: Service[] = [
       { t: "Report & grow", d: "Monthly reports on rankings, traffic and leads, then the next steps." },
     ],
     results: ["Higher Google rankings", "More visitors without paying per click", "More calls and enquiries", "Clear monthly reports"],
+  },
+  {
+    slug: "ui-ux-design",
+    n: "10",
+    t: "UI/UX Design",
+    d: "Interfaces that look great and feel effortless, designed around real users.",
+    tag: "Design",
+    c: "bg-tile-pink/30",
+    i: PenTool,
+    f: ["UX research & user flows", "Wireframes & prototypes", "UI design & design systems"],
+    tagline: "Design that's easy to use and good to look at, so people stay, understand and act.",
+    about: [
+      "UX (user experience) is how easy and pleasant your website or app is to use; UI (user interface) is how it looks. Good UI/UX means fewer confused users, fewer drop-offs and more sign-ups or sales.",
+      "We research how your users think, map the simplest path through every task, then design clean, on-brand screens and test them with real people before anything is built.",
+    ],
+    includes: [
+      { i: Users, t: "UX research & audits", d: "Interviews, analytics and reviews of what confuses users today." },
+      { i: Route, t: "User flows & wireframes", d: "The shortest, clearest path through every task, sketched simply." },
+      { i: Palette, t: "UI design", d: "Polished, on-brand screens for web and mobile, in light and dark." },
+      { i: MousePointerClick, t: "Prototypes & testing", d: "Clickable prototypes tested with real users before development." },
+    ],
+    process: [
+      { t: "Research", d: "Learn your users, goals and what's not working today." },
+      { t: "Define flows", d: "Map journeys and wireframe the key screens." },
+      { t: "Design", d: "Visual design and a reusable design system." },
+      { t: "Test & hand over", d: "Test with users, refine, then hand over ready-to-build designs." },
+    ],
+    results: ["Easier, more enjoyable products", "Higher sign-ups and sales", "Fewer support questions", "Designs developers can build fast"],
   },
 ];
 

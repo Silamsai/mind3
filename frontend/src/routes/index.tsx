@@ -84,7 +84,7 @@ function Home() {
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
             {services.map((s, idx) => (
-              <Reveal key={s.slug} delay={(idx % 3) * 100} className="h-full">
+              <Reveal key={s.slug} delay={(idx % 3) * 100} className={`h-full ${services.length % 3 === 1 && (idx === 0 || idx === services.length - 1) ? "lg:col-span-2" : ""}`}>
                 <ServiceCard service={s} />
               </Reveal>
             ))}

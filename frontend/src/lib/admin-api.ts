@@ -76,6 +76,16 @@ export async function login(password: string) {
   return r;
 }
 
+/** Changes the admin password (stored in the database). Keeps this session logged in. */
+export async function changePassword(current: string, next: string) {
+  const r = await call<{ ok: true; token: string; expiresAt: number }>("/password", {
+    method: "POST",
+    body: JSON.stringify({ current, next }),
+  });
+  if (r.ok) sessionStorage.setItem(KEY, JSON.stringify({ token: r.token, expiresAt: r.expiresAt }));
+  return r;
+}
+
 export function fetchLeads() {
   return call<{ ok: true; leads: Lead[]; features: { status: boolean }; setupHint?: string }>("/leads");
 }

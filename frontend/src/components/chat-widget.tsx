@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { MessageCircle, SendHorizontal, X } from "lucide-react";
+import { CircleCheck, MessageCircle, SendHorizontal, X } from "lucide-react";
 
 import { WHATSAPP_URL, WhatsAppButton, WhatsAppIcon } from "@/components/whatsapp";
 import { sendChat, type ChatMessage } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 // A message on screen. `failed` marks a reply that could not be fetched (never sent back to the server).
-type Msg = ChatMessage & { failed?: boolean };
+type Msg = ChatMessage & { failed?: boolean; sent?: boolean };
 
 const greeting: Msg = {
   role: "assistant",
   content: "Hi there! How can we help you today? Ask about our services, how we work or how to get started.",
 };
 
-const suggestions = ["What services do you offer?", "How do we start a project?", "Do you build SaaS products?"];
+const suggestions = ["What services do you offer?", "Get a free consultation", "Do you build SaaS products?"];
 
 const STORAGE_KEY = "mind3-chat";
 
@@ -91,7 +91,7 @@ export function ChatWidget() {
       .filter((m) => !m.failed && m.content !== greeting.content)
       .map(({ role, content: c }) => ({ role, content: c }));
     const res = await sendChat(history);
-    setMessages((m) => [...m, res.ok ? { role: "assistant", content: res.reply } : { role: "assistant", content: res.error, failed: true }]);
+    setMessages((m) => [...m, res.ok ? { role: "assistant", content: res.reply, ...(res.submitted ? { sent: true } : {}) } : { role: "assistant", content: res.error, failed: true }]);
     setBusy(false);
   }
 
@@ -145,6 +145,11 @@ export function ChatWidget() {
                 <div className="whitespace-pre-wrap rounded-2xl rounded-tl-md bg-muted px-3.5 py-2.5 text-sm leading-relaxed">
                   {renderText(m.content)}
                 </div>
+                {m.sent && (
+                  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-secondary/25 px-3 py-1.5 text-xs font-bold text-foreground">
+                    <CircleCheck className="h-3.5 w-3.5 text-[oklch(0.5_0.17_145)]" /> Enquiry sent to the Mind3.ai team
+                  </p>
+                )}
                 {m.failed && (
                   <div className="mt-2 flex flex-wrap gap-2">
                     <a
