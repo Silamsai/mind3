@@ -1,5 +1,5 @@
-// Base URL of the backend API. Empty in development: Vite proxies /api to the backend.
-const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+// The backend is served on the same domain under /api (Vercel routes it to the backend
+// service; in local dev, Vite proxies /api to http://localhost:4000).
 
 export type ContactInput = {
   name: string;
@@ -11,7 +11,7 @@ export type ContactInput = {
 export type ContactResult = { ok: true } | { ok: false; error: string };
 
 export async function submitContact(data: ContactInput): Promise<ContactResult> {
-  const res = await fetch(`${API_URL}/api/contact`, {
+  const res = await fetch("/api/contact", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(data),
