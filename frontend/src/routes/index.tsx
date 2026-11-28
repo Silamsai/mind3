@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Server } from "lucide-react";
+import { ArrowUpRight, Check, Server } from "lucide-react";
 import { services } from "@/data/services";
 import { Reveal, Marquee, CountUp, Parallax, VoiceWave } from "@/components/motion";
 import { VoiceAgentSection } from "@/components/voice-agent";
@@ -45,7 +45,7 @@ function Home() {
             <div className="mb-3 flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-tile-orange" /><span className="h-2.5 w-2.5 rounded-full bg-tile-yellow" /><span className="h-2.5 w-2.5 rounded-full bg-secondary" /></div>
             <p><span className="text-tile-pink">const</span> idea = <span className="text-secondary">"yours"</span>;</p>
             <p><span className="text-tile-pink">await</span> mind3.<span className="text-tile-blue">build</span>(idea);</p>
-            <p className="text-ink-foreground/50">// ✓ shipped to production</p>
+            <p className="flex items-center gap-1 text-ink-foreground/50">// <Check className="h-3 w-3" /> shipped to production</p>
           </div>
           <div className="absolute right-0 top-28 w-60 rotate-3 rounded-3xl bg-card p-5 shadow-2xl animate-float" style={{ animationDelay: "1.5s" }}>
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Monthly growth</p>
@@ -83,21 +83,22 @@ function Home() {
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
             {services.map((s, idx) => (
-              <Reveal key={s.n} delay={(idx % 3) * 110} className={s.t === "AI Voice Agent" ? "sm:col-span-2 lg:col-span-3" : ""}>
-              <div className={`group lift relative h-full overflow-hidden rounded-3xl p-7 hover:shadow-2xl ${s.c}`}>
+              <Reveal key={s.n} delay={(idx % 3) * 110} className={s.slug === "ai-voice-agent" ? "sm:col-span-2 lg:col-span-3" : ""}>
+              <Link to="/services/$slug" params={{ slug: s.slug }} className={`group lift relative block h-full overflow-hidden rounded-3xl p-7 hover:shadow-2xl ${s.c}`}>
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-background/40 px-3 py-1 text-xs font-bold">{s.n}</span>
                   <s.i className="h-6 w-6 transition duration-500 group-hover:rotate-12 group-hover:scale-125" />
                 </div>
                 <h3 className="mt-10 text-2xl font-extrabold">{s.t}</h3>
                 <p className="mt-2 text-sm opacity-80">{s.d}</p>
-                {s.t === "AI Voice Agent" && (
+                {s.slug === "ai-voice-agent" && (
                   <>
                     <span className="absolute right-6 top-16 rounded-full bg-ink px-3 py-1 text-xs font-bold text-ink-foreground">New</span>
                     <VoiceWave bars={30} className="mt-6 h-14 justify-start opacity-70" />
                   </>
                 )}
-              </div>
+                <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold opacity-80 transition group-hover:opacity-100">Learn more <ArrowUpRight className="h-4 w-4" /></span>
+              </Link>
               </Reveal>
             ))}
           </div>

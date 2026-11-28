@@ -3,12 +3,13 @@ import {
   Link,
   createRootRoute,
   useRouter,
+  useLocation,
   HeadContent,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 
 import { Header, Footer } from "../components/site-chrome";
-import { ScrollProgress } from "../components/motion";
+import { ChatWidget } from "../components/chat-widget";
 
 function NotFoundComponent() {
   return (
@@ -84,15 +85,27 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  // The admin portal has its own layout: no public header, footer or chatbot.
+  const isAdmin = useLocation({ select: (l) => l.pathname === "/admin" || l.pathname.startsWith("/admin/") });
+
+  if (isAdmin) {
+    return (
+      <>
+        <HeadContent />
+        <Outlet />
+      </>
+    );
+  }
+
   return (
     <>
       <HeadContent />
-      <ScrollProgress />
       <Header />
       <main>
         <Outlet />
       </main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }

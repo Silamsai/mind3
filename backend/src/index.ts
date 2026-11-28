@@ -2,6 +2,8 @@ import cors from "cors";
 import express from "express";
 
 import { config } from "./config";
+import { adminRouter } from "./routes/admin";
+import { chatRouter } from "./routes/chat";
 import { contactRouter } from "./routes/contact";
 
 const app = express();
@@ -14,6 +16,8 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/contact", contactRouter);
+app.use("/api/chat", chatRouter);
+app.use("/api/admin", adminRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ ok: false, error: "Not found" });

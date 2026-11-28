@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion";
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/site-chrome";
 
@@ -28,6 +29,7 @@ function About() {
   return (
     <>
       <section className="mx-auto max-w-7xl px-5 pb-16 pt-20">
+        <Reveal>
         <p className="eyebrow">About us</p>
         <h1 className="mt-5 max-w-5xl text-5xl font-extrabold leading-[0.95] tracking-tight md:text-8xl">
           One partner. <span className="accent-serif text-gradient pr-2">Endless possibilities.</span>
@@ -35,21 +37,22 @@ function About() {
         <p className="mt-8 max-w-2xl text-lg text-muted-foreground">
           Mind3.ai Solutions brings together developers, designers and data analysts who love solving real business problems. We don't just ship projects — we stay with you as your digital partner.
         </p>
+        </Reveal>
       </section>
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 py-16 md:grid-cols-4">
-          {stats.map(([v, l]) => (
-            <div key={l}><p className="text-5xl font-extrabold text-secondary md:text-6xl">{v}</p><p className="mt-2 text-sm text-ink-foreground/65">{l}</p></div>
+          {stats.map(([v, l], i) => (
+            <Reveal key={l} delay={i * 110} from="zoom"><p className="text-5xl font-extrabold text-secondary md:text-6xl">{v}</p><p className="mt-2 text-sm text-ink-foreground/65">{l}</p></Reveal>
           ))}
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-20">
-        <h2 className="text-4xl font-extrabold tracking-tight md:text-6xl">Why <span className="accent-serif text-primary">Mind3.ai?</span></h2>
+        <Reveal><h2 className="text-4xl font-extrabold tracking-tight md:text-6xl">Why <span className="accent-serif text-primary">Mind3.ai?</span></h2></Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {values.map((v, i) => (
-            <div key={v.t} className={`flex items-center gap-4 rounded-2xl px-6 py-5 font-semibold ${v.c}`}>
+            <Reveal key={v.t} delay={(i % 2) * 120} from={i % 2 === 0 ? "left" : "right"} className={`flex items-center gap-4 rounded-2xl px-6 py-5 font-semibold ${v.c}`}>
               <span className="rounded-full bg-background/50 px-3 py-1 text-xs font-bold">0{i + 1}</span>{v.t}
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>

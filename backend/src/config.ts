@@ -13,4 +13,12 @@ export const config = {
     .filter(Boolean),
   supabaseUrl: required("SUPABASE_URL"),
   supabaseKey: required("SUPABASE_PUBLISHABLE_KEY"),
+  // Chatbot "3" (Groq). Optional: without a key /api/chat answers 503 and the rest of the API still works.
+  groqApiKey: process.env["GROQ_API_KEY"] ?? "",
+  groqModel: process.env["GROQ_MODEL"] ?? "openai/gpt-oss-120b",
+  // Admin portal (/admin). Without ADMIN_PASSWORD the admin API stays disabled.
+  adminPassword: process.env["ADMIN_PASSWORD"] ?? "",
+  adminSecret: process.env["ADMIN_SECRET"] ?? "",
+  // Supabase service_role key: lets the admin portal read and manage submissions.
+  supabaseServiceKey: process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? "",
 };

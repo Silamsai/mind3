@@ -22,6 +22,10 @@ export type Database = {
           message: string
           name: string
           service: string | null
+          // Added by database/migrations/0001_admin_lead_fields.sql (absent until that SQL is run).
+          status?: string
+          notes?: string | null
+          updated_at?: string | null
         }
         Insert: {
           created_at?: string
@@ -32,6 +36,9 @@ export type Database = {
           service?: string | null
         }
         Update: {
+          status?: string
+          notes?: string | null
+          updated_at?: string | null
           created_at?: string
           email?: string
           id?: string

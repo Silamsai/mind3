@@ -20,3 +20,21 @@ export async function submitContact(data: ContactInput): Promise<ContactResult> 
   if (!body) return { ok: false, error: "Could not send your message. Please try again." };
   return body;
 }
+
+export type ChatMessage = { role: "user" | "assistant"; content: string };
+export type ChatResult = { ok: true; reply: string } | { ok: false; error: string };
+
+/** Ask chatbot "3". The backend adds the company knowledge and calls the AI model. */
+export async function sendChat(messages: ChatMessage[]): Promise<ChatResult> {
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages }),
+    });
+    const body = (await res.json().catch(() => null)) as ChatResult | null;
+    return body ?? { ok: false, error: "Sorry, I can't answer right now. Please try again in a moment." };
+  } catch {
+    return { ok: false, error: "You seem to be offline. Please check your connection and try again." };
+  }
+}

@@ -62,7 +62,7 @@ Have a big idea? Let's build it together. Tell us about your goals and we'll rep
 within one business day with next steps.
 
 - **Email:** hello@mind3.ai
-- **Phone:** +91 98765 43210
+- **Phone:** +91 73868 65856
 - **Location:** Hyderabad, India
 
 ---

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Sparkle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Fires once when the element scrolls into view. */
@@ -67,7 +68,7 @@ export function Marquee({ items, className }: { items: readonly string[]; classN
             {items.map((item) => (
               <span key={item} className="flex items-center gap-6 px-6 text-2xl font-extrabold tracking-tight whitespace-nowrap md:text-3xl">
                 {item}
-                <span className="text-secondary">✦</span>
+                <Sparkle className="h-5 w-5 fill-current text-secondary md:h-6 md:w-6" aria-hidden />
               </span>
             ))}
           </div>
@@ -144,38 +145,6 @@ export function VoiceWave({ bars = 26, className }: { bars?: number; className?:
   );
 }
 
-/** Thin gradient bar that tracks how far the page has scrolled. */
-export function ScrollProgress() {
-  const [pct, setPct] = useState(0);
-
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setPct(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1">
-      <div className="bg-gradient-brand h-full origin-left transition-[transform] duration-150" style={{ transform: `scaleX(${pct / 100})` }} />
-    </div>
-  );
-}
-
-/** Slow parallax: shifts its children a little as the page scrolls. */
 export function Parallax({ children, strength = 40, className }: { children: ReactNode; strength?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
@@ -205,6 +174,47 @@ export function Parallax({ children, strength = 40, className }: { children: Rea
   return (
     <div ref={ref} className={className} style={{ transform: `translate3d(0, ${offset}px, 0)` }}>
       {children}
+    </div>
+  );
+}
+
+/** A line that fills from left to right as its section scrolls through the viewport. */
+export function ScrollFill({ className }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setProgress(1);
+      return;
+    }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      // 0 when the line enters the lower part of the screen, 1 by the time it reaches the upper third.
+      const start = window.innerHeight * 0.85;
+      const end = window.innerHeight * 0.35;
+      setProgress(Math.max(0, Math.min(1, (start - rect.top) / (start - end))));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} aria-hidden className={cn("h-1 overflow-hidden rounded-full bg-border", className)}>
+      <div className="h-full origin-left rounded-full bg-gradient-brand transition-transform duration-150" style={{ transform: `scaleX(${progress})` }} />
     </div>
   );
 }
