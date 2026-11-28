@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 
-import { supabase } from "../lib/supabase.js";
+import { supabase } from "../lib/supabase";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100),

@@ -1,8 +1,8 @@
 import cors from "cors";
 import express from "express";
 
-import { config } from "./config.js";
-import { contactRouter } from "./routes/contact.js";
+import { config } from "./config";
+import { contactRouter } from "./routes/contact";
 
 const app = express();
 

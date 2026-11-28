@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { config } from "../config.js";
-import type { Database } from "./database.types.js";
+import { config } from "../config";
+import type { Database } from "./database.types";
 
 const key = config.supabaseKey;
 
