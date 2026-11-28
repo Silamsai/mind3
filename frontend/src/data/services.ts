@@ -37,6 +37,11 @@ import {
   TrendingUp,
   UsersRound,
   Workflow,
+  Gauge,
+  Link2,
+  MapPin,
+  Search,
+  SearchCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -294,6 +299,34 @@ export const services: Service[] = [
       { t: "Go live & tune", d: "Review real calls and keep improving the answers." },
     ],
     results: ["No more missed calls", "More bookings, even after hours", "Lower reception costs", "Happier callers"],
+  },
+  {
+    slug: "seo-optimization",
+    n: "09",
+    t: "SEO Optimization",
+    d: "Get found on Google: rank higher, get more visitors and turn them into customers.",
+    tag: "Grow",
+    c: "bg-tile-teal/25",
+    i: SearchCheck,
+    f: ["Keyword research & strategy", "On-page & technical SEO", "Local SEO & Google Business"],
+    tagline: "Show up on Google when customers search for what you offer, and turn that traffic into business.",
+    about: [
+      "SEO (search engine optimisation) helps your website appear higher in Google when people search for your products or services, so you get steady visitors without paying for every click.",
+      "We fix what holds your site back, write and tune pages around what your customers actually search for, and grow your local presence in places like Google Maps, then report the results every month.",
+    ],
+    includes: [
+      { i: Search, t: "Keyword research", d: "Find the searches your customers make, and which ones you can win." },
+      { i: Gauge, t: "On-page & technical SEO", d: "Faster pages, clean structure, titles and content Google understands." },
+      { i: MapPin, t: "Local SEO", d: "Google Business Profile and Maps, so nearby customers find you first." },
+      { i: Link2, t: "Content & backlinks", d: "Helpful content and trusted links that build your site's authority." },
+    ],
+    process: [
+      { t: "Audit", d: "Check your site, rankings and competitors to find quick wins." },
+      { t: "Plan", d: "Pick target keywords and the pages that should rank for them." },
+      { t: "Optimise", d: "Fix technical issues, improve pages and publish new content." },
+      { t: "Report & grow", d: "Monthly reports on rankings, traffic and leads, then the next steps." },
+    ],
+    results: ["Higher Google rankings", "More visitors without paying per click", "More calls and enquiries", "Clear monthly reports"],
   },
 ];
 

@@ -87,6 +87,7 @@ Both are on the same domain, so the site calls `/api/...` directly: no API URL o
    | --- | --- |
    | `SUPABASE_URL` | from `backend/.env` |
    | `SUPABASE_PUBLISHABLE_KEY` | from `backend/.env` |
+   | `VITE_SITE_URL` | your site's public address, e.g. `https://mind3.ai` (used in the sitemap, robots.txt, canonical URLs and share previews; defaults to `https://mind3.ai`) |
    | `GROQ_API_KEY` | from `backend/.env` (powers chatbot "3") |
    | `GROQ_MODEL` | optional, defaults to `openai/gpt-oss-120b` |
    | `ADMIN_PASSWORD` | password for the admin portal at `/admin` |
@@ -97,3 +98,11 @@ Both are on the same domain, so the site calls `/api/...` directly: no API URL o
    then send the contact form and look for the row in Supabase (`contact_submissions`).
 
 To run both services together locally the way Vercel does: `vercel dev` from the repo root.
+
+## SEO
+
+- `robots.txt` and `sitemap.xml` are generated on every build by `frontend/seo-plugin.ts`, from the real list of pages and services, so new services appear automatically.
+- Each page sets its own title, description, canonical URL and share tags through `frontend/src/lib/seo.ts`.
+- `frontend/index.html` holds the business details as structured data (JSON-LD), and each service page adds `Service` + breadcrumb data.
+- Share preview image: `frontend/public/og-image.png` (1200×630).
+- After going live: add the site in Google Search Console, submit `https://<your-domain>/sitemap.xml`, and set up a Google Business Profile.

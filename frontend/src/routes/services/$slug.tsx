@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, CircleCheck, Hammer, PenTool, Rocket, Search, Sparkle, type LucideIcon } from "lucide-react";
 
 import { CtaBand } from "@/components/site-chrome";
+import { SITE_URL, seo } from "@/lib/seo";
 import { ServiceScene } from "@/components/service-scene";
 import { Parallax, Reveal, ScrollFill } from "@/components/motion";
 import { getService, services } from "@/data/services";
@@ -12,16 +13,14 @@ export const Route = createFileRoute("/services/$slug")({
     if (!service) throw notFound();
     return service;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.t} — Mind3.ai Solutions` },
-          { name: "description", content: loaderData.tagline },
-          { property: "og:title", content: `${loaderData.t} — Mind3.ai Solutions` },
-          { property: "og:description", content: loaderData.tagline },
-        ]
-      : [],
-  }),
+  head: ({ loaderData: s }) =>
+    s
+      ? seo({
+          title: `${s.t} Services in Hyderabad`,
+          description: `${s.tagline} ${s.f.join(", ")}.`.slice(0, 165),
+          path: `/services/${s.slug}`,
+        })
+      : {},
   component: ServicePage,
 });
 
@@ -40,9 +39,38 @@ const stepIcons = [Search, PenTool, Hammer, Rocket];
 function ServicePage() {
   const s = Route.useLoaderData();
   const others = services.filter((o) => o.slug !== s.slug);
+  const pageUrl = `${SITE_URL}/services/${s.slug}`;
+  // Structured data for search engines: the service, who provides it, and the breadcrumb trail.
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: s.t,
+      serviceType: s.t,
+      description: `${s.tagline} ${s.about[0] ?? ""}`.trim(),
+      url: pageUrl,
+      areaServed: { "@type": "Country", name: "India" },
+      provider: { "@id": `${SITE_URL}/#business` },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: `${s.t} services`,
+        itemListElement: s.includes.map((it) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: it.t, description: it.d } })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/products` },
+        { "@type": "ListItem", position: 3, name: s.t, item: pageUrl },
+      ],
+    },
+  ];
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Hero: same layout language as the home page hero */}
       <section className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-10 md:grid-cols-[1.3fr_1fr] md:pb-20 md:pt-16">
         <div className="animate-page-in">

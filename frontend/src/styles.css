@@ -300,7 +300,14 @@
   .scene-travel { animation: scene-travel 2.4s linear infinite; }
   .scene-cursor { animation: scene-cursor 7s ease-in-out infinite; }
   .scene-pop { animation: scene-pop 2.4s ease-in-out infinite; }
+  /* SEO scene: rows are 2.2rem apart; our row climbs from 3rd to 1st while the others move down */
+  .seo-row-me { animation: seo-me 7s ease-in-out infinite; }
+  .seo-row-a { animation: seo-a 7s ease-in-out infinite; }
+  .seo-row-b { animation: seo-b 7s ease-in-out infinite; }
 }
+@keyframes seo-me { 0%, 15% { transform: translateY(4.4rem); } 45%, 85% { transform: translateY(0); } 100% { transform: translateY(4.4rem); } }
+@keyframes seo-a { 0%, 15% { transform: translateY(0); } 45%, 85% { transform: translateY(2.2rem); } 100% { transform: translateY(0); } }
+@keyframes seo-b { 0%, 15% { transform: translateY(2.2rem); } 45%, 85% { transform: translateY(4.4rem); } 100% { transform: translateY(2.2rem); } }
 
 /* "What we deliver" cards: gentle idle float, ripples and floating chips in the picture panel */
 @keyframes deliver-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
@@ -311,6 +318,26 @@
   .deliver-card:hover { animation-play-state: paused; }
   .deliver-ripple { animation: deliver-ripple 2.8s ease-out infinite; }
   .deliver-chip { animation: deliver-chip 4.5s ease-in-out infinite; }
+}
+
+/* Footer: deep navy background and the big transparent "Mind3" word */
+@layer components {
+  .footer-bg {
+    background:
+      radial-gradient(120% 70% at 50% 0%, oklch(0.27 0.09 264) 0%, transparent 70%),
+      linear-gradient(180deg, oklch(0.2 0.06 265) 0%, oklch(0.14 0.04 266) 100%);
+  }
+  .footer-word {
+    font-size: clamp(5.5rem, 24vw, 22rem);
+    color: transparent;
+    -webkit-text-stroke: 1.5px oklch(1 0 0 / 0.18);
+    background: linear-gradient(180deg, oklch(1 0 0 / 0.1) 0%, oklch(1 0 0 / 0) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+    margin-bottom: -0.12em;
+  }
 }
 
 /* Light icon motion */

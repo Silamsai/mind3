@@ -26,6 +26,7 @@ We don't just ship projects. We stay with our clients as their long-term digital
 | 06 | **Data Analytics** | Dashboards and insights that turn data into decisions: live dashboards, reports and forecasting, data pipelines. |
 | 07 | **Server Maintenance** | Monitoring, updates and uptime, so you can sleep easy: 24/7 monitoring, backups and security, cloud setup and scaling. |
 | 08 | **AI Voice Agent** *(new)* | An AI voice assistant that answers, qualifies and books, day and night. |
+| 09 | **SEO Optimization** | Get found on Google: keyword research, on-page and technical SEO, local SEO (Google Business Profile and Maps), content and backlinks, with monthly reports. |
 
 ### AI Voice Agent: a receptionist that never sleeps
 

@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion";
+import { seo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { submitContact } from "@/lib/api";
@@ -6,14 +7,12 @@ import { services } from "@/data/services";
 import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Mind3.ai Solutions" },
-      { name: "description", content: "Talk to Mind3.ai about your website, app, data or server project." },
-      { property: "og:title", content: "Contact — Mind3.ai Solutions" },
-      { property: "og:description", content: "Start your project with Mind3.ai today." },
-    ],
-  }),
+  head: () =>
+    seo({
+      title: "Contact Us: Free Consultation",
+      description: "Talk to Mind3.ai about your website, app, AI or SEO project. Call or WhatsApp +91 73868 65856, email hello@mind3.ai, or send the form. We reply within a day.",
+      path: "/contact",
+    }),
   component: Contact,
 });
 

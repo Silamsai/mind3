@@ -3,7 +3,7 @@ export const companyKnowledge = `
 COMPANY
 Mind3.ai Solutions, Hyderabad, India. A team of developers, designers and data analysts.
 Tagline: "Smart solutions for a digital world." / "From bold idea to digital reality."
-We design and build websites, apps, SaaS products, AI and data systems, then keep servers running.
+We design and build websites, apps, SaaS products, AI and data systems, help businesses rank on Google with SEO, then keep servers running.
 We stay with clients as a long-term digital partner.
 
 CONTACT
@@ -22,6 +22,7 @@ SERVICES (each has its own page)
 06 Data Analytics (/services/data-analytics): live dashboards, reports & forecasting, data pipelines, KPI tracking.
 07 Server Maintenance (/services/server-maintenance): 24/7 monitoring, tested backups, security & updates, cloud setup & scaling, monthly reports, 99.9% uptime.
 08 AI Voice Agent (/services/ai-voice-agent): answers business calls 24/7, books appointments & captures leads, speaks English, Hindi, Telugu and more, hands over to a human when needed.
+09 SEO Optimization (/services/seo-optimization): keyword research & strategy, on-page & technical SEO, local SEO (Google Business Profile, Maps), content & backlinks, monthly ranking/traffic reports.
 
 HOW WE WORK
 1 Understand your goals, users and challenges. 2 Design wireframes and visuals. 3 Build in quick, tested cycles you can review. 4 Grow: analytics, care and upgrades after launch.

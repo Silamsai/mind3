@@ -1,16 +1,15 @@
 import { Reveal } from "@/components/motion";
+import { seo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Mind3.ai Solutions" },
-      { name: "description", content: "Meet Mind3.ai: a team of developers, designers and data experts." },
-      { property: "og:title", content: "About — Mind3.ai Solutions" },
-      { property: "og:description", content: "A team of developers, designers and data experts." },
-    ],
-  }),
+  head: () =>
+    seo({
+      title: "About Us: Developers, Designers & Data Experts",
+      description: "Meet Mind3.ai Solutions: a Hyderabad team of developers, designers and data analysts who build, launch and look after digital products as your long-term partner.",
+      path: "/about",
+    }),
   component: About,
 });
 

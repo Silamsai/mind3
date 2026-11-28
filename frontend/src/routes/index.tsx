@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Server } from "lucide-react";
 import { services } from "@/data/services";
@@ -7,14 +8,13 @@ import { VoiceAgentSection } from "@/components/voice-agent";
 import { CtaBand } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Mind3.ai Solutions — Web, Apps, Data & Servers" },
-      { name: "description", content: "Mind3.ai builds websites, apps, AI voice agents and data analytics, and keeps your servers running." },
-      { property: "og:title", content: "Mind3.ai Solutions — Web, Apps, Data & Servers" },
-      { property: "og:description", content: "Websites, apps, AI voice agents, data analytics and server care under one roof." },
-    ],
-  }),
+  head: () =>
+    seo({
+      title: "Web, App, AI & SEO Company in Hyderabad | Mind3.ai Solutions",
+      description: "Mind3.ai is a Hyderabad team that designs and builds websites, mobile apps, SaaS products, AI agents and data dashboards, plus SEO and 24/7 server care.",
+      path: "/",
+      keywords: "web design company Hyderabad, app development, SaaS development, AI agents, SEO services, data analytics, server maintenance",
+    }),
   component: Home,
 });
 
@@ -82,9 +82,9 @@ function Home() {
             Complete solutions to <span className="accent-serif text-accent">build, run & grow</span> your business.
           </h2>
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
             {services.map((s, idx) => (
-              <Reveal key={s.slug} delay={(idx % 4) * 100} className="h-full">
+              <Reveal key={s.slug} delay={(idx % 3) * 100} className="h-full">
                 <ServiceCard service={s} />
               </Reveal>
             ))}

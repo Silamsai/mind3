@@ -1,4 +1,4 @@
-import { Check, FileSpreadsheet, Mail, Phone, Workflow } from "lucide-react";
+import { Check, FileSpreadsheet, Mail, Phone, Search, TrendingUp, Workflow } from "lucide-react";
 import { VoiceWave } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
@@ -278,6 +278,42 @@ function CallScene() {
   );
 }
 
+/* SEO: a search results page where our listing climbs from #3 to #1 */
+function SearchScene() {
+  const Row = ({ className, highlight }: { className: string; highlight?: boolean }) => (
+    <div
+      className={cn(
+        "absolute inset-x-0 flex items-center gap-2 rounded-lg px-2 py-1.5",
+        highlight ? "z-10 bg-white shadow-md ring-1 ring-primary/30" : "bg-transparent",
+        className,
+      )}
+    >
+      <span className={cn("h-4 w-4 shrink-0 rounded-full", highlight ? "bg-gradient-brand" : "bg-ink/10")} />
+      <span className="min-w-0 flex-1 space-y-1">
+        <span className={cn("block h-1.5 rounded-full", highlight ? "w-20 bg-primary" : "w-24 bg-ink/20")} />
+        <span className="block h-1.5 w-full rounded-full bg-ink/10" />
+      </span>
+    </div>
+  );
+  return (
+    <div className={cn(card, "absolute -bottom-6 left-1/2 top-6 w-[80%] -translate-x-1/2 p-3")}>
+      <div className="flex items-center gap-2 rounded-full border border-ink/10 px-3 py-1.5">
+        <Search className="h-3.5 w-3.5 text-ink/50" />
+        <span className="truncate text-[10px] font-semibold text-ink/70">web design company hyderabad</span>
+        <span className="animate-caret ml-[-4px] h-3 w-px bg-ink" />
+      </div>
+      <div className="relative mt-3 h-[6.6rem]">
+        <Row className="seo-row-a top-0" />
+        <Row className="seo-row-b top-0" />
+        <Row className="seo-row-me top-0" highlight />
+      </div>
+      <div className="scene-float absolute -right-2 top-14 flex items-center gap-1 rounded-full bg-ink px-2.5 py-1 text-[10px] font-bold text-white shadow-lg">
+        <TrendingUp className="h-3 w-3 text-secondary" /> #1 on Google
+      </div>
+    </div>
+  );
+}
+
 const scenes: Record<string, () => React.ReactElement> = {
   "web-design-development": BrowserScene,
   "app-design-development": PhonesScene,
@@ -287,4 +323,5 @@ const scenes: Record<string, () => React.ReactElement> = {
   "data-analytics": DashboardScene,
   "server-maintenance": ServerScene,
   "ai-voice-agent": CallScene,
+  "seo-optimization": SearchScene,
 };
