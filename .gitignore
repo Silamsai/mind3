@@ -1,0 +1,18 @@
+# Dependencies & builds
+node_modules
+dist
+*.log
+
+# Environment (keep the .env.example files)
+.env
+.env.*
+!.env.example
+
+# Generated
+frontend/src/routeTree.gen.ts
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
