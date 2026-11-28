@@ -1,7 +1,8 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, CircleCheck, Hammer, PenTool, Rocket, Search } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CircleCheck, Hammer, PenTool, Rocket, Search, Sparkle, type LucideIcon } from "lucide-react";
 
 import { CtaBand } from "@/components/site-chrome";
+import { ServiceScene } from "@/components/service-scene";
 import { Parallax, Reveal, ScrollFill } from "@/components/motion";
 import { getService, services } from "@/data/services";
 
@@ -26,6 +27,13 @@ export const Route = createFileRoute("/services/$slug")({
 
 // Same tile palette as the home and products pages.
 const tiles = ["bg-tile-blue", "bg-tile-green", "bg-tile-yellow", "bg-tile-pink"];
+// Picture-panel tints for "What we deliver" (panel background, icon colour).
+const tints = [
+  { bg: "bg-tile-blue/45", fg: "text-primary" },
+  { bg: "bg-tile-green/45", fg: "text-[oklch(0.45_0.15_150)]" },
+  { bg: "bg-tile-yellow/55", fg: "text-[oklch(0.5_0.13_70)]" },
+  { bg: "bg-tile-pink/50", fg: "text-[oklch(0.5_0.17_350)]" },
+];
 // Icons for the four stages of "How we do it".
 const stepIcons = [Search, PenTool, Hammer, Rocket];
 
@@ -59,23 +67,18 @@ function ServicePage() {
           </div>
         </div>
 
-        {/* Service tile with its feature chips, gently floating */}
-        <Parallax strength={-36} className="relative mx-auto w-full max-w-sm">
+        {/* The service's moving illustration, with its key features below */}
+        <Parallax strength={-30} className="relative mx-auto w-full max-w-md">
         <div className="relative animate-pop-in" style={{ animationDelay: "150ms" }}>
-          <div className="animate-drift absolute inset-4 -z-10 rounded-full bg-tile-violet/40 blur-3xl" />
-          <div className={`animate-float rotate-2 rounded-[2rem] p-8 shadow-2xl ${s.c}`}>
-            <div className="flex items-center justify-between">
-              <span className="rounded-full bg-background/40 px-3 py-1 text-xs font-bold">{s.n}</span>
-              <span className="rounded-full bg-background/40 px-3 py-1 text-xs font-bold uppercase tracking-widest">{s.tag}</span>
+          <div className="animate-drift absolute inset-6 -z-10 rounded-full bg-tile-violet/30 blur-3xl" />
+          <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-2xl">
+            <div className={`relative h-64 ${s.c}`}>
+              <ServiceScene slug={s.slug} />
             </div>
-            <span className="mt-8 grid h-16 w-16 place-items-center rounded-2xl bg-background/50">
-              <s.i className="h-8 w-8" />
-            </span>
-            <p className="mt-6 text-2xl font-extrabold">{s.t}</p>
-            <ul className="mt-4 space-y-2 text-sm font-medium">
+            <ul className="grid gap-2 p-5 text-sm font-semibold">
               {s.f.map((f) => (
                 <li key={f} className="flex items-center gap-2">
-                  <CircleCheck className="h-4 w-4 shrink-0" />
+                  <CircleCheck className="h-4 w-4 shrink-0 text-primary" />
                   {f}
                 </li>
               ))}
@@ -102,7 +105,7 @@ function ServicePage() {
         </div>
       </section>
 
-      {/* What's included: coloured tiles with their own icons */}
+      {/* What's included: cards with an animated picture panel (big icon, ripples, floating chips) */}
       <section className="mx-auto max-w-7xl px-5 py-16 md:py-20">
         <Reveal>
           <p className="eyebrow">What's included</p>
@@ -112,13 +115,16 @@ function ServicePage() {
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
           {s.includes.map((it, i) => (
-            <Reveal key={it.t} from="zoom" delay={i * 110} className="h-full">
-              <div className={`group lift h-full rounded-3xl p-7 hover:shadow-2xl ${tiles[i % tiles.length]}`}>
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-background/50">
-                  <it.i className="h-6 w-6 transition duration-500 group-hover:rotate-6 group-hover:scale-110" />
-                </span>
-                <h3 className="mt-8 text-xl font-extrabold">{it.t}</h3>
-                <p className="mt-2 text-sm opacity-80">{it.d}</p>
+            <Reveal key={it.t} from="zoom" delay={i * 120} className="h-full">
+              <div className="deliver-card group h-full" style={{ animationDelay: `${i * -1.3}s` }}>
+                <div className="flex h-full flex-col rounded-3xl border border-border bg-card p-3 transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-2xl">
+                  <DeliverArt icon={it.i} tint={tints[i % tints.length]!} variant={i} />
+                  <div className="px-3 pb-3 pt-5">
+                    <p className="text-xs font-bold text-primary">{String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-1 text-lg font-extrabold">{it.t}</h3>
+                    <p className="mt-1.5 text-sm text-muted-foreground">{it.d}</p>
+                  </div>
+                </div>
               </div>
             </Reveal>
           ))}
@@ -203,5 +209,42 @@ function ServicePage() {
 
       <CtaBand />
     </>
+  );
+}
+
+/** Animated picture for a "What we deliver" card: big icon tile, ripples and floating mini-UI chips. */
+function DeliverArt({ icon: Icon, tint, variant }: { icon: LucideIcon; tint: { bg: string; fg: string }; variant: number }) {
+  // Chip positions change per card so the four panels don't look identical.
+  const layouts = [
+    ["left-4 top-4", "bottom-4 right-4"],
+    ["right-4 top-4", "bottom-4 left-4"],
+    ["left-4 bottom-5", "right-5 top-5"],
+    ["right-4 bottom-4", "left-5 top-4"],
+  ] as const;
+  const [a, b] = layouts[variant % layouts.length]!;
+  return (
+    <div aria-hidden className={`deliver-art relative grid h-40 place-items-center overflow-hidden rounded-2xl ${tint.bg}`}>
+      {/* soft dotted texture */}
+      <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(oklch(0.16_0.045_265/0.12)_1px,transparent_1px)] [background-size:14px_14px]" />
+      {/* ripples */}
+      <span className="deliver-ripple absolute h-20 w-20 rounded-3xl border-2 border-white/80" />
+      <span className="deliver-ripple absolute h-20 w-20 rounded-3xl border-2 border-white/80" style={{ animationDelay: "1.4s" }} />
+      {/* icon tile */}
+      <span className={`relative grid h-20 w-20 place-items-center rounded-3xl bg-white shadow-xl transition duration-500 group-hover:-rotate-6 group-hover:scale-105 ${tint.fg}`}>
+        <Icon className="h-9 w-9" strokeWidth={1.75} />
+      </span>
+      {/* floating mini-UI chips */}
+      <span className={`deliver-chip absolute flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1.5 shadow-md ${a}`}>
+        <CircleCheck className={`h-3.5 w-3.5 ${tint.fg}`} />
+        <span className="h-1.5 w-10 rounded-full bg-ink/15" />
+      </span>
+      <span className={`deliver-chip absolute flex items-center gap-1.5 rounded-xl bg-white/95 px-2.5 py-2 shadow-md ${b}`} style={{ animationDelay: "-2.2s" }}>
+        <Sparkle className={`h-3.5 w-3.5 fill-current ${tint.fg}`} />
+        <span className="space-y-1">
+          <span className="block h-1.5 w-12 rounded-full bg-ink/15" />
+          <span className="block h-1.5 w-8 rounded-full bg-ink/10" />
+        </span>
+      </span>
+    </div>
   );
 }

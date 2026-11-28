@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Server } from "lucide-react";
 import { services } from "@/data/services";
+import { ServiceCard } from "@/components/service-card";
 import { Reveal, Marquee, CountUp, Parallax, VoiceWave } from "@/components/motion";
 import { VoiceAgentSection } from "@/components/voice-agent";
 import { CtaBand } from "@/components/site-chrome";
@@ -81,24 +82,10 @@ function Home() {
             Complete solutions to <span className="accent-serif text-accent">build, run & grow</span> your business.
           </h2>
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
             {services.map((s, idx) => (
-              <Reveal key={s.n} delay={(idx % 3) * 110} className={s.slug === "ai-voice-agent" ? "sm:col-span-2 lg:col-span-3" : ""}>
-              <Link to="/services/$slug" params={{ slug: s.slug }} className={`group lift relative block h-full overflow-hidden rounded-3xl p-7 hover:shadow-2xl ${s.c}`}>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-background/40 px-3 py-1 text-xs font-bold">{s.n}</span>
-                  <s.i className="h-6 w-6 transition duration-500 group-hover:rotate-12 group-hover:scale-125" />
-                </div>
-                <h3 className="mt-10 text-2xl font-extrabold">{s.t}</h3>
-                <p className="mt-2 text-sm opacity-80">{s.d}</p>
-                {s.slug === "ai-voice-agent" && (
-                  <>
-                    <span className="absolute right-6 top-16 rounded-full bg-ink px-3 py-1 text-xs font-bold text-ink-foreground">New</span>
-                    <VoiceWave bars={30} className="mt-6 h-14 justify-start opacity-70" />
-                  </>
-                )}
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold opacity-80 transition group-hover:opacity-100">Learn more <ArrowUpRight className="h-4 w-4" /></span>
-              </Link>
+              <Reveal key={s.slug} delay={(idx % 4) * 100} className="h-full">
+                <ServiceCard service={s} />
               </Reveal>
             ))}
           </div>

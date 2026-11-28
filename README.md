@@ -18,13 +18,14 @@ We don't just ship projects. We stay with our clients as their long-term digital
 
 | | Service | What you get |
 | --- | --- | --- |
-| 01 | **Web Development** | Fast, secure websites and web apps built to scale with you: business and e-commerce sites, custom web apps, SEO-ready and fast. |
-| 02 | **Web Design** | Bold, modern interfaces that make your brand unforgettable: brand-led UI, responsive layouts, landing pages. |
-| 03 | **App Design** | Intuitive mobile experiences designed around real users: UX research, clickable prototypes, design systems. |
-| 04 | **App Development** | Native and cross-platform apps for Android and iOS, including store publishing. |
-| 05 | **Data Analytics** | Dashboards and insights that turn data into decisions: live dashboards, reports and forecasting, data pipelines. |
-| 06 | **Server Maintenance** | Monitoring, updates and uptime, so you can sleep easy: 24/7 monitoring, backups and security, cloud setup and scaling. |
-| 07 | **AI Voice Agent** *(new)* | An AI voice assistant that answers, qualifies and books, day and night. |
+| 01 | **Web Design & Development** | Custom websites and web apps, designed around your brand and built to perform: business and e-commerce sites, custom web apps, fast and SEO-ready. |
+| 02 | **App Design & Development** | Android and iOS apps from first sketch to the app stores: research, clickable prototypes, development and store publishing. |
+| 03 | **SaaS Development** | Subscription software products, from MVP to scale: billing, accounts and teams, admin and analytics. |
+| 04 | **AI Agents & Automations** | AI assistants and workflows that handle repetitive work: leads, emails, invoices, documents and tool integrations. |
+| 05 | **AI / ML Solutions** | Forecasting, recommendations, image and text AI, and risk alerts built on your data. |
+| 06 | **Data Analytics** | Dashboards and insights that turn data into decisions: live dashboards, reports and forecasting, data pipelines. |
+| 07 | **Server Maintenance** | Monitoring, updates and uptime, so you can sleep easy: 24/7 monitoring, backups and security, cloud setup and scaling. |
+| 08 | **AI Voice Agent** *(new)* | An AI voice assistant that answers, qualifies and books, day and night. |
 
 ### AI Voice Agent: a receptionist that never sleeps
 

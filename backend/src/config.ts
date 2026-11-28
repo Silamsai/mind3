@@ -1,6 +1,8 @@
-function required(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`Missing environment variable: ${name} (see backend/.env.example)`);
+// Every setting is optional so one missing value never takes the whole API down:
+// each feature checks what it needs and answers "not set up" on its own (see backend/.env.example).
+function optional(name: string): string {
+  const value = process.env[name]?.trim() ?? "";
+  if (!value) console.warn(`[config] ${name} is not set`);
   return value;
 }
 
@@ -11,8 +13,8 @@ export const config = {
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean),
-  supabaseUrl: required("SUPABASE_URL"),
-  supabaseKey: required("SUPABASE_PUBLISHABLE_KEY"),
+  supabaseUrl: optional("SUPABASE_URL"),
+  supabaseKey: optional("SUPABASE_PUBLISHABLE_KEY"),
   // Chatbot "3" (Groq). Optional: without a key /api/chat answers 503 and the rest of the API still works.
   groqApiKey: process.env["GROQ_API_KEY"] ?? "",
   groqModel: process.env["GROQ_MODEL"] ?? "openai/gpt-oss-120b",

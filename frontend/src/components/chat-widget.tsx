@@ -2,22 +2,19 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { Link } from "@tanstack/react-router";
 import { MessageCircle, SendHorizontal, X } from "lucide-react";
 
-import { ThreeAvatar } from "@/components/three-avatar";
-import { WhatsAppButton } from "@/components/whatsapp";
+import { WHATSAPP_URL, WhatsAppButton, WhatsAppIcon } from "@/components/whatsapp";
 import { sendChat, type ChatMessage } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-const greeting: ChatMessage = {
+// A message on screen. `failed` marks a reply that could not be fetched (never sent back to the server).
+type Msg = ChatMessage & { failed?: boolean };
+
+const greeting: Msg = {
   role: "assistant",
-  content: "Hi, I'm 3, the Mind3.ai assistant. Ask me anything about our services, how we work, or how to get started.",
+  content: "Hi there! How can we help you today? Ask about our services, how we work or how to get started.",
 };
 
-const suggestions = [
-  "What services do you offer?",
-  "How do AI agents & automations work?",
-  "How do we start a project?",
-  "Do you build SaaS products?",
-];
+const suggestions = ["What services do you offer?", "How do we start a project?", "Do you build SaaS products?"];
 
 const STORAGE_KEY = "mind3-chat";
 
@@ -25,16 +22,16 @@ const STORAGE_KEY = "mind3-chat";
 const linkPattern = /(\/services\/[a-z0-9-]+|\/products|\/contact|\/about|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
 
 function renderText(text: string): ReactNode[] {
+  const cls = "font-semibold text-primary underline underline-offset-2";
   return text.split(linkPattern).map((part, i) => {
     if (i % 2 === 0) return part;
     if (part.includes("@")) {
       return (
-        <a key={i} href={`mailto:${part}`} className="font-semibold underline underline-offset-2">
+        <a key={i} href={`mailto:${part}`} className={cls}>
           {part}
         </a>
       );
     }
-    const cls = "font-semibold underline underline-offset-2";
     if (part.startsWith("/services/")) {
       return (
         <Link key={i} to="/services/$slug" params={{ slug: part.slice("/services/".length) }} className={cls}>
@@ -52,7 +49,7 @@ function renderText(text: string): ReactNode[] {
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([greeting]);
+  const [messages, setMessages] = useState<Msg[]>([greeting]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -60,21 +57,18 @@ export function ChatWidget() {
 
   // Keep the conversation while the visitor moves between pages (this browser tab only).
   useEffect(() => {
-    const saved = sessionStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved) as ChatMessage[];
-        if (Array.isArray(parsed) && parsed.length) setMessages(parsed);
-      } catch {
-        /* ignore a corrupt value */
-      }
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null") as Msg[] | null;
+      if (Array.isArray(saved) && saved.length) setMessages(saved);
+    } catch {
+      /* ignore a corrupt value */
     }
   }, []);
   useEffect(() => {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
   }, [messages]);
 
-  // Scroll to the newest message; focus the input when opened.
+  // Scroll to the newest message; focus the input when opened; Esc closes.
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, busy, open]);
@@ -88,13 +82,16 @@ export function ChatWidget() {
   async function ask(text: string) {
     const content = text.trim().slice(0, 1000);
     if (!content || busy) return;
-    const next: ChatMessage[] = [...messages, { role: "user", content }];
+    const next: Msg[] = [...messages, { role: "user", content }];
     setMessages(next);
     setInput("");
     setBusy(true);
-    // Send the conversation without the canned greeting.
-    const res = await sendChat(next.filter((m) => m !== greeting && m.content !== greeting.content));
-    setMessages((m) => [...m, { role: "assistant", content: res.ok ? res.reply : res.error }]);
+    // Send the real conversation only: no canned greeting, no failed replies.
+    const history: ChatMessage[] = next
+      .filter((m) => !m.failed && m.content !== greeting.content)
+      .map(({ role, content: c }) => ({ role, content: c }));
+    const res = await sendChat(history);
+    setMessages((m) => [...m, res.ok ? { role: "assistant", content: res.reply } : { role: "assistant", content: res.error, failed: true }]);
     setBusy(false);
   }
 
@@ -107,28 +104,25 @@ export function ChatWidget() {
 
   return (
     <>
-      {/* Chat panel */}
+      {/* Chat panel: compact, and always fits between the nav bar and the buttons below it */}
       <div
         role="dialog"
-        aria-label="Chat with 3"
+        aria-label="Chat with Mind3.ai"
         aria-hidden={!open}
         className={cn(
-          "fixed z-[70] flex flex-col overflow-hidden border border-border bg-background shadow-2xl transition-all duration-300 ease-out",
-          "inset-x-3 bottom-24 top-24 rounded-3xl sm:inset-x-auto sm:right-6 sm:top-auto sm:h-[34rem] sm:w-[24rem]",
-          open ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-4 opacity-0",
+          "fixed z-[70] flex flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-2xl transition-all duration-300 ease-out",
+          "bottom-[5.5rem] right-3 left-3 h-[min(26rem,calc(100dvh-14rem))]",
+          "sm:bottom-24 sm:left-auto sm:right-6 sm:h-[min(28rem,calc(100dvh-12rem))] sm:w-[22rem]",
+          open ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-3 opacity-0",
         )}
       >
         {/* Header */}
-        <div className="flex items-center gap-3 bg-ink px-5 py-4 text-ink-foreground">
-          <ThreeAvatar className="h-11 w-11" />
+        <div className="flex items-center gap-3 border-b border-border bg-card px-4 py-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-sm font-extrabold text-ink-foreground">3</span>
           <div className="min-w-0 flex-1">
-            <p className="text-lg font-extrabold leading-tight">3</p>
-            <p className="flex items-center gap-1.5 text-xs text-ink-foreground/65">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ring-pulse absolute inline-flex h-full w-full rounded-full bg-secondary" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
-              </span>
-              Mind3.ai assistant · online
+            <p className="text-sm font-bold leading-tight">Chat with 3</p>
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-secondary" /> Mind3.ai · replies in seconds
             </p>
           </div>
           <WhatsAppButton size="sm" />
@@ -136,25 +130,39 @@ export function ChatWidget() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close chat"
-            className="grid h-9 w-9 place-items-center rounded-full transition hover:bg-ink-foreground/10"
+            className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Messages */}
-        <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-card px-4 py-5" aria-live="polite">
+        <div ref={listRef} className="flex-1 space-y-2.5 overflow-y-auto px-4 py-4" aria-live="polite">
           {messages.map((m, i) =>
             m.role === "assistant" ? (
-              <div key={i} className="animate-pop-in flex items-end gap-2">
-                <ThreeAvatar className="h-7 w-7" blink={false} />
-                <div className="max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-bl-md border border-border bg-background px-4 py-2.5 text-sm leading-relaxed">
+              <div key={i} className="max-w-[85%]">
+                <div className="whitespace-pre-wrap rounded-2xl rounded-tl-md bg-muted px-3.5 py-2.5 text-sm leading-relaxed">
                   {renderText(m.content)}
                 </div>
+                {m.failed && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-bold text-white"
+                    >
+                      <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp us
+                    </a>
+                    <Link to="/contact" className="rounded-full border border-border px-3 py-1.5 text-xs font-bold">
+                      Contact form
+                    </Link>
+                  </div>
+                )}
               </div>
             ) : (
-              <div key={i} className="animate-pop-in flex justify-end">
-                <div className="max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-sm leading-relaxed text-ink-foreground">
+              <div key={i} className="flex justify-end">
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tr-md bg-ink px-3.5 py-2.5 text-sm leading-relaxed text-ink-foreground">
                   {m.content}
                 </div>
               </div>
@@ -162,24 +170,21 @@ export function ChatWidget() {
           )}
 
           {busy && (
-            <div className="flex items-end gap-2" aria-label="3 is typing">
-              <ThreeAvatar className="h-7 w-7" blink={false} />
-              <div className="flex gap-1 rounded-2xl rounded-bl-md border border-border bg-background px-4 py-3.5">
-                {[0, 1, 2].map((d) => (
-                  <span key={d} className="typing-dot h-2 w-2 rounded-full bg-primary/70" style={{ animationDelay: `${d * 150}ms` }} />
-                ))}
-              </div>
+            <div className="flex w-fit gap-1 rounded-2xl rounded-tl-md bg-muted px-4 py-3" aria-label="Typing">
+              {[0, 1, 2].map((d) => (
+                <span key={d} className="typing-dot h-1.5 w-1.5 rounded-full bg-muted-foreground" style={{ animationDelay: `${d * 150}ms` }} />
+              ))}
             </div>
           )}
 
           {showSuggestions && (
-            <div className="flex flex-wrap gap-2 pl-9 pt-1">
+            <div className="flex flex-wrap gap-1.5 pt-1">
               {suggestions.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => void ask(s)}
-                  className="rounded-full border border-primary/30 bg-background px-3 py-1.5 text-left text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground"
+                  className="rounded-full border border-border px-3 py-1.5 text-left text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary"
                 >
                   {s}
                 </button>
@@ -189,7 +194,7 @@ export function ChatWidget() {
         </div>
 
         {/* Input */}
-        <form onSubmit={onSubmit} className="flex items-end gap-2 border-t border-border bg-background p-3">
+        <form onSubmit={onSubmit} className="flex items-end gap-2 border-t border-border p-2.5">
           <textarea
             ref={inputRef}
             value={input}
@@ -202,47 +207,38 @@ export function ChatWidget() {
             }}
             rows={1}
             maxLength={1000}
-            placeholder="Ask 3 a question…"
+            placeholder="Type your message…"
             aria-label="Your message"
-            className="max-h-28 min-h-11 flex-1 resize-none rounded-2xl border border-border bg-card px-4 py-2.5 text-sm outline-none focus:border-primary"
+            className="max-h-24 min-h-10 flex-1 resize-none rounded-2xl bg-muted px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30"
           />
           <button
             type="submit"
             disabled={busy || !input.trim()}
             aria-label="Send"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-brand text-primary-foreground transition hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-ink-foreground transition hover:bg-primary disabled:opacity-30"
           >
-            <SendHorizontal className="h-5 w-5" />
+            <SendHorizontal className="h-4 w-4" />
           </button>
         </form>
       </div>
 
-      {/* Launchers: WhatsApp (hidden while the chat is open) above "Ask 3" */}
-      <div className="fixed bottom-5 right-4 z-[70] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
-      <WhatsAppButton
-        className={cn("transition-all duration-300", open ? "pointer-events-none translate-y-3 scale-75 opacity-0" : "opacity-100")}
-      />
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-label={open ? "Close chat with 3" : "Chat with 3"}
-        aria-expanded={open}
-        className="group flex items-center gap-2 rounded-full bg-ink py-1.5 pl-1.5 pr-1.5 text-ink-foreground shadow-2xl transition hover:scale-105 sm:pr-5"
-      >
-        <span className="relative">
-          {!open && <span className="animate-ring-pulse absolute inset-0 rounded-full bg-secondary/60" />}
-          {open ? (
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-ink-foreground/10">
-              <X className="h-6 w-6" />
-            </span>
-          ) : (
-            <span className="relative grid h-12 w-12 place-items-center rounded-full bg-gradient-brand text-primary-foreground">
-              <MessageCircle className="h-6 w-6" />
-            </span>
-          )}
-        </span>
-        <span className="hidden text-sm font-bold sm:inline">{open ? "Close" : "Ask 3"}</span>
-      </button>
+      {/* Buttons: WhatsApp (hidden while the chat is open) above the chat button */}
+      <div className="fixed bottom-4 right-3 z-[70] flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-6">
+        <WhatsAppButton
+          className={cn("h-12 w-12 transition-all duration-300", open ? "pointer-events-none translate-y-3 scale-75 opacity-0" : "opacity-100")}
+        />
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close chat" : "Chat with us"}
+          aria-expanded={open}
+          className="flex items-center gap-2 rounded-full bg-ink p-1.5 text-ink-foreground shadow-xl transition hover:scale-105 sm:pr-4"
+        >
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-ink-foreground/10">
+            {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
+          </span>
+          <span className="hidden text-sm font-bold sm:inline">{open ? "Close" : "Chat with us"}</span>
+        </button>
       </div>
     </>
   );

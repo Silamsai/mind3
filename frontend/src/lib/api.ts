@@ -33,8 +33,8 @@ export async function sendChat(messages: ChatMessage[]): Promise<ChatResult> {
       body: JSON.stringify({ messages }),
     });
     const body = (await res.json().catch(() => null)) as ChatResult | null;
-    return body ?? { ok: false, error: "Sorry, I can't answer right now. Please try again in a moment." };
+    return body ?? { ok: false, error: "Sorry, I couldn't connect just now. You can reach us on WhatsApp or through the contact form." };
   } catch {
-    return { ok: false, error: "You seem to be offline. Please check your connection and try again." };
+    return { ok: false, error: "You seem to be offline. Please check your connection, or reach us on WhatsApp." };
   }
 }

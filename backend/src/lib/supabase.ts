@@ -20,8 +20,10 @@ function createSupabase(key: string) {
   });
 }
 
-/** Public client: can only add contact submissions (enforced by database rules). */
-export const supabase = createSupabase(config.supabaseKey);
+const hasUrl = Boolean(config.supabaseUrl);
+
+/** Public client: can only add contact submissions (enforced by database rules). Null if not configured. */
+export const supabase = hasUrl && config.supabaseKey ? createSupabase(config.supabaseKey) : null;
 
 /** Admin client (service role key): full access. Server-side only, used behind the admin login. */
-export const supabaseAdmin = config.supabaseServiceKey ? createSupabase(config.supabaseServiceKey) : null;
+export const supabaseAdmin = hasUrl && config.supabaseServiceKey ? createSupabase(config.supabaseServiceKey) : null;

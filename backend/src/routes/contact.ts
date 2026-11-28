@@ -21,6 +21,12 @@ contactRouter.post("/", async (req, res) => {
     return;
   }
 
+  if (!supabase) {
+    console.error("contact: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY are not set");
+    res.status(503).json({ ok: false, error: "Could not send your message. Please try again." });
+    return;
+  }
+
   const data = parsed.data;
   const { error } = await supabase.from("contact_submissions").insert({
     name: data.name,
